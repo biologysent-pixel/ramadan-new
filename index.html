@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امساكية رمضان 2026</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Tahoma', sans-serif;
+    background: linear-gradient(to bottom, #2c0b3f, #000);
+    color:white;
+    text-align:center;
+}
+
+.header{
+    background:url('https://i.imgur.com/6Iej2c3.jpg') center/cover no-repeat;
+    padding:60px 20px;
+}
+
+.profile{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    border:4px solid #ff8c6b;
+    object-fit:cover;
+    margin-top:-70px;
+    background:white;
+}
+
+h1{
+    color:#ff8c6b;
+    margin:15px 0;
+}
+
+.dua{
+    max-width:600px;
+    margin:auto;
+    line-height:1.8;
+    font-size:16px;
+    padding:15px;
+}
+
+.day-box{
+    margin:25px auto;
+    background:#3b1b57;
+    width:90%;
+    max-width:400px;
+    padding:20px;
+    border-radius:15px;
+    font-size:20px;
+}
+
+select{
+    padding:8px;
+    font-size:16px;
+    border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>الفاتحة على روح الشهيد</h2>
+</div>
+
+<img src="PUT-YOUR-IMAGE-HERE.jpg" class="profile">
+
+<h1>المرحوم تآثر نوري النداوي</h1>
+
+<div class="dua">
+اللهم اغفر له وارحمه واعف عنه واكرم نزله ووسع مدخله
+واغسله بالماء والثلج والبرد ونقه من الخطايا كما ينقى
+الثوب الأبيض من الدنس وابدله داراً خيراً من داره
+وأهلاً خيراً من أهله وزوجاً خيراً من زوجه وقه فتنة القبر وعذاب النار
+</div>
+
+<div select>
+<div id="times" style="margin-top:15px;"></div>
+</div>
+
+<script>
+const ramadanTimes = {
+1:{fajr:"5:10", maghrib:"6:02"},
+2:{fajr:"5:09", maghrib:"6:03"},
+3:{fajr:"5:08", maghrib:"6:04"},
+4:{fajr:"5:07", maghrib:"6:05"},
+5:{fajr:"5:06", maghrib:"6:06"},
+6:{fajr:"5:05", maghrib:"6:07"},
+7:{fajr:"5:04", maghrib:"6:08"},
+8:{fajr:"5:03", maghrib:"6:09"},
+9:{fajr:"5:02", maghrib:"6:10"},
+10:{fajr:"5:01", maghrib:"6:11"},
+};
+
+const select = document.getElementById("daySelect");
+
+for(let i=1;i<=10;i++){
+    let option=document.createElement("option");
+    option.value=i;
+    option.text="رمضان "+i;
+    select.appendChild(option);
+}
+
+function showTimes(){
+    const day=select.value;
+    const data=ramadanTimes[day];
+    document.getElementById("times").innerHTML=
+        "الفجر: "+data.fajr+"<br>المغرب: "+data.maghrib;
+}
+
+showTimes();
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>إمساكية رمضان 2026 - بغداد</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Tahoma;
+    text-align:center;
+    color:white;
+
+    /* 👇 تقدرين تغيرين رابط الصورة هنا */
+    background-image:url("https://images.unsplash.com/photo-1589987607627-3c2f38f8f5b0");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+.overlay{
+    background:rgba(0,0,0,0.65);
+    min-height:100vh;
+    padding:20px;
+}
+
+h1{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+#timer{
+    font-size:20px;
+    margin:15px 0;
+    color:#FFD700;
+}
+
+details{
+    background:rgba(255,255,255,0.1);
+    margin:10px auto;
+    padding:12px;
+    border-radius:10px;
+    width:95%;
+    backdrop-filter:blur(6px);
+}
+
+summary{
+    font-size:18px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+details[open]{
+    background:rgba(255,215,0,0.2);
+}
+
+.friday summary{
+    color:#FFD700;
+}
+
+.times{
+    margin-top:10px;
+    line-height:1.8;
+    font-size:17px;
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+
+<h1>إمساكية رمضان 2026 - بغداد</h1>
+<div id="timer">اختاري يوم لحساب الوقت المتبقي للمغرب</div>
+
+<script>
+let startDate = new Date("Feb 18, 2026");
+
+function addDays(date, days){
+    let result = new Date(date);
+    result.setDate(result.getDate()+days);
+    return result;
+}
+
+function formatTime(h,m){
+    let ampm = h>=12 ? "PM":"AM";
+    h = h%12;
+    if(h==0) h=12;
+    return (h<10?"0"+h:h)+":"+ (m<10?"0"+m:m)+" "+ampm;
+}
+
+function generateDays(){
+    for(let i=0;i<30;i++){
+
+        let dayDate = addDays(startDate,i);
+        let dayName = dayDate.toLocaleDateString("ar-EG",{weekday:"long"});
+        let fullDate = dayDate.toLocaleDateString("ar-EG");
+
+        let fajrH = 5;
+        let fajrM = 18 - Math.floor(i/3);
+        if(fajrM<0){fajrM=59; fajrH--;}
+
+        let imsakH = fajrH;
+        let imsakM = fajrM - 10;
+        if(imsakM<0){imsakM+=60; imsakH--;}
+
+        let sunriseH = 6;
+        let sunriseM = 43 - Math.floor(i/3);
+
+        let dhuhr = "12:16 PM";
+        let asr = "03:30 PM";
+
+        let maghribH = 17;
+        let maghribM = 50 + Math.floor(i/2);
+        if(maghribM>=60){maghribM-=60; maghribH++;}
+
+        let ishaH = maghribH+1;
+        let ishaM = maghribM+30;
+        if(ishaM>=60){ishaM-=60; ishaH++;}
+
+        let details = document.createElement("details");
+
+        if(dayName.includes("الجمعة")){
+            details.classList.add("friday");
+        }
+
+        details.setAttribute("data-maghrib",maghribH+":"+maghribM);
+
+        details.innerHTML =
+        `<summary>${i+1} رمضان - ${fullDate} (${dayName})</summary>
+        <div class="times">
+        الإمساك: ${formatTime(imsakH,imsakM)}<br>
+        الفجر: ${formatTime(fajrH,fajrM)}<br>
+        الشروق: ${formatTime(sunriseH,sunriseM)}<br>
+        الظهر: ${dhuhr}<br>
+        العصر: ${asr}<br>
+        المغرب: ${formatTime(maghribH,maghribM)}<br>
+        العشاء: ${formatTime(ishaH,ishaM)}
+        </div>`;
+
+        document.querySelector(".overlay").appendChild(details);
+    }
+}
+
+generateDays();
+
+let interval;
+
+document.addEventListener("toggle",function(e){
+    if(e.target.tagName==="DETAILS" && e.target.open){
+
+        clearInterval(interval);
+
+        let [h,m] = e.target.getAttribute("data-maghrib").split(":");
+
+        function update(){
+            let now = new Date();
+            let target = new Date();
+            target.setHours(h,m,0);
+
+            let diff = target - now;
+            if(diff<=0){
+                document.getElementById("timer").innerHTML="انتهى وقت الإفطار 🌙";
+                return;
+            }
+
+            let hours = Math.floor(diff/3600000);
+            let mins = Math.floor((diff%3600000)/60000);
+            let secs = Math.floor((diff%60000)/1000);
+
+            document.getElementById("timer").innerHTML=
+            `الوقت المتبقي للمغرب: ${hours} ساعة ${mins} دقيقة ${secs} ثانية`;
+        }
+
+        update();
+        interval=setInterval(update,1000);
+    }
+});
+</script>
+
+</div>
+</body>
+</html>
